@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#181b18"><title>EDO RAMBLE · 東京23区</title><link rel="preconnect" href="https://lh3.googleusercontent.com"><link rel="preconnect" href="https://assets.st-note.com"><link rel="stylesheet" href="guide.css"><script defer src="guide.js"></script></head><body>
+<header id="reader-lang"><select aria-label="语言 / 言語 / Language" id="reader-language"><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select></header>
+<main id="home" hidden>
+  <header class="catalog-head"><span>EDO RAMBLE</span><h1 id="home-title">东京 23 区</h1><p id="home-status"></p><p id="home-legend"></p><a id="home-map" href="https://www.google.com/maps/d/viewer?mid=1e_UdqNf5dEXJDzo7i0FX-z9chIIw-lc">在 Google 地图打开 ↗</a><a id="home-tier" href="https://millennialdreamer.github.io/edo-ramble-map/">分级地图（按缩放显示）↗</a></header>
+  <section id="catalog" class="catalog" aria-labelledby="catalog-title" hidden>
+    <h2 id="catalog-title"></h2>
+    <div class="catalog-filters">
+      <label><span id="filter-query-label"></span><input type="search" id="filter-query" autocomplete="off"></label>
+      <label><span id="filter-mode-label"></span><select id="filter-mode"></select></label>
+      <label><span id="filter-tier-label"></span><select id="filter-tier"></select></label>
+      <label><span id="filter-kind-label"></span><select id="filter-kind"></select></label>
+      <label id="filter-status-wrap" hidden><span id="filter-status-label"></span><select id="filter-status"></select></label>
+    </div>
+    <p id="catalog-count" aria-live="polite"></p>
+    <ul id="catalog-results"></ul>
+    <button id="catalog-more" type="button" hidden></button>
+  </section>
+</main>
+<main id="film-view" hidden aria-labelledby="film-title">
+ <div class="film-opening sheet design-b">
+ <figure class="photo">
+  <img id="film-image" alt="">
+  <figcaption id="film-caption" class="caption"></figcaption>
+ </figure>
+ <a id="film-back" class="back" href="https://www.google.com/maps/d/viewer?mid=1e_UdqNf5dEXJDzo7i0FX-z9chIIw-lc"><span aria-hidden="true">←</span> 返回地图</a>
+ <article class="editorial">
+  <p class="eyebrow" id="film-area"></p>
+  <h1 id="film-title" tabindex="-1"></h1>
+  <p class="intro" id="film-intro"></p>
+  <footer class="visit">
+   <p id="film-status"></p>
+   <p class="access" id="film-access"></p>
+   <a class="film-transit" id="film-transit" target="_blank" rel="noopener noreferrer"></a>
+   <dl class="film-visit-info" id="film-visit-info"></dl>
+   <nav class="actions" aria-label="景点资料">
+    <a id="film-navigate" target="_blank" rel="noopener noreferrer"></a>
+    <a id="film-walk" target="_blank" rel="noopener noreferrer"></a>
+    <a id="film-works" hidden></a>
+    <a id="film-official" target="_blank" rel="noopener noreferrer"></a>
+   </nav>
+   <a id="film-photo-credit" class="credit" target="_blank" rel="noopener noreferrer"></a>
+  </footer>
+  <div class="film-index" id="film-index"></div>
+ </article>
+
+ <button class="film-cue film-reveal" id="show-guide" type="button" aria-controls="film-guide" aria-expanded="false">
+  <span class="film-arrow" aria-hidden="true"></span>
+  <span id="film-reveal-label">轻点 · 翻下一页</span>
+ </button>
+</div>
+<section class="film-guide" id="film-guide" aria-label="景点详情" tabindex="-1" hidden>
+ <div id="guide-gallery">
+  <button type="button" class="film-cue film-close" id="hide-guide"><span aria-hidden="true">↑</span> 回到首页</button>
+  <section class="guide-scene guide-scene-opening" id="guide-feature" tabindex="-1" aria-labelledby="guide-feature-title" hidden>
+   <div class="guide-scene-photo"></div>
+   <div class="guide-scene-copy">
+    <p class="guide-scene-location" hidden></p>
+    <h2 id="guide-feature-title"></h2>
+    <div class="guide-story"></div>
+   </div>
+  </section>
+  <section class="guide-scene guide-scene-detail" id="guide-tucked-away" tabindex="-1" aria-labelledby="guide-tucked-away-title" hidden>
+   <div class="guide-scene-photo"></div>
+   <div class="guide-scene-copy">
+    <p class="guide-scene-location" hidden></p>
+    <h2 id="guide-tucked-away-title"></h2>
+    <div class="guide-story"></div>
+   </div>
+  </section>
+  <nav id="guide-scene-turn" aria-label="景点详情翻页">
+   <button type="button" class="film-cue" id="guide-scene-prev"><span aria-hidden="true">←</span> 上一页</button>
+   <button type="button" class="film-cue" id="guide-scene-next">下一页 <span aria-hidden="true">→</span></button>
+  </nav>
+ </div>
+</section>
+<dialog class="film-place-note" id="film-place-note" aria-labelledby="film-place-note-title">
+ <form method="dialog"><button class="film-cue" aria-label="关闭地点资料">×</button></form>
+ <article id="film-place-note-content"></article>
+</dialog>
+</main>
+<noscript><a href="https://www.google.com/maps/d/viewer?mid=1e_UdqNf5dEXJDzo7i0FX-z9chIIw-lc">Google Maps · 東京23区</a></noscript>
+</body></html>
