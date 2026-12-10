@@ -682,3 +682,23 @@ document.addEventListener('click',event=>{
 });
 window.addEventListener('popstate',()=>route());
 route();
+/* ── 外站首图慢或打不开时，不让画面一直黑着：先提示加载中，失败就给原网站链接 ── */
+(function(){
+ const figure=document.querySelector('#film-view .photo');if(!figure)return;
+ const note=document.createElement('a');note.id='film-photo-missing';note.target='_blank';note.rel='noopener noreferrer';note.hidden=true;figure.appendChild(note);
+ const msg={zh:['照片从原网站加载中…','原网站的照片打不开 · 去原网站看 ↗','原网站较慢，照片仍在加载 · 去原网站看 ↗'],ja:['元サイトから写真を読み込み中…','元サイトの写真を表示できません · 元サイトで見る ↗','元サイトが遅く、まだ読み込み中 · 元サイトで見る ↗'],en:['Loading the photo from its source site…',"The source site's photo didn't load · view it there ↗",'The source site is slow, still loading · view it there ↗']};
+ let timers=[],token=0;
+ const show=(i,img)=>{note.textContent=msg[language]?.[i]||msg.zh[i];const href=$('film-photo-credit')?.href;if(i&&href)note.href=href;else note.removeAttribute('href');note.hidden=false;};
+ const prev=setGuidePhoto;
+ setGuidePhoto=function(image,source,original){
+  prev(image,source,original);
+  if(image.id!=='film-image')return;
+  timers.forEach(clearTimeout);timers=[];note.hidden=true;const my=++token;
+  const done=()=>image.complete&&image.naturalWidth>0;
+  if(done())return;
+  image.addEventListener('load',()=>{if(my===token){timers.forEach(clearTimeout);note.hidden=true}},{once:true});
+  image.addEventListener('error',()=>{if(my===token){timers.forEach(clearTimeout);show(1)}},{once:true});
+  timers.push(setTimeout(()=>{if(my===token&&!done())show(0)},2500));
+  timers.push(setTimeout(()=>{if(my===token&&!done())show(2)},12000));
+ };
+})();

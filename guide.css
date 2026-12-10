@@ -1146,3 +1146,6 @@ a,button,select,input {-webkit-tap-highlight-color:transparent;touch-action:mani
 #catalog-results li>a:first-child:active,.film-cue:active,.film-index-names button:active,.film-index-more:active,#film-view .actions a:active,#film-back:active,.guide-links a:active {opacity:.55;transition:opacity .06s}
 @media (prefers-reduced-motion:reduce){#film-image,.guide-scene-frame img{transition:none}#home:not([hidden]),#film-view:not([hidden]),.film-place-note[open]{animation:none}}
 #home-tier{margin-left:1.2rem}
+#film-photo-missing{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;max-width:80%;text-align:center;color:#e6ddd2;font-size:14px;line-height:1.5;background:rgba(0,0,0,.4);padding:9px 16px;border-radius:20px;text-decoration:none;pointer-events:auto}
+#film-photo-missing[href]{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:821px){#film-photo-missing{left:33%}}
