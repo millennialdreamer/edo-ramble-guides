@@ -1149,3 +1149,6 @@ a,button,select,input {-webkit-tap-highlight-color:transparent;touch-action:mani
 #film-photo-missing{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;max-width:80%;text-align:center;color:#e6ddd2;font-size:14px;line-height:1.5;background:rgba(0,0,0,.4);padding:9px 16px;border-radius:20px;text-decoration:none;pointer-events:auto}
 #film-photo-missing[href]{text-decoration:underline;text-underline-offset:3px}
 @media (min-width:821px){#film-photo-missing{left:33%}}
+
+/* 切语言时新语言还没到：旧文字先变淡，避免以为没切过去 */
+body.lang-loading #film-view{opacity:.35;transition:opacity .15s}

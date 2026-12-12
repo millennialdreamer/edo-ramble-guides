@@ -229,6 +229,8 @@ async function route(restore=null){
   const record=cache.get(key)[id];if(!record){showHome(true);return}
   currentId=id;guides[id]=record.guide;home.hidden=true;
   showFilm({id,walk:record.walk,transit:record.transit},record.cover);
+  // 另外两种语言提前下好，切换语言时立刻换，不会先停在旧语言
+  for(const l of Object.keys(langCodes)){const k=l+'-'+shard(id);if(l!==language&&!cache.has(k))fetch('data/'+k+'.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&!cache.has(k))cache.set(k,j)}).catch(()=>{})}
   showExistence(record.cover.existence);
   const works=$('film-works');
   works.hidden=!record.workLink;
@@ -667,7 +669,8 @@ document.addEventListener('keydown',event=>{
 });
 nav.addEventListener('change',()=>{
  const url=new URL(location.href);url.searchParams.set('lang',nav.value);history.replaceState(null,'',url);
- route(guidePanel.hidden?null:activeScene);
+ document.body.classList.add('lang-loading');
+ route(guidePanel.hidden?null:activeScene).finally(()=>document.body.classList.remove('lang-loading'));
 });
 // 站内链接不整页刷新：改地址、直接换内容（像 Google 地图那样点了立刻出）。
 document.addEventListener('click',event=>{
