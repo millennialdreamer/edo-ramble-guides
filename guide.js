@@ -554,6 +554,7 @@ const touchScreen=matchMedia('(pointer:coarse)').matches||innerWidth<=820;
 function sizedPhoto(src){
  if(!src)return src;
  if(touchScreen&&/^photos\/[^/]+\.webp$/.test(src))return src.replace('photos/','photos/m/');
+ if(touchScreen&&/^https:\/\/millennialdreamer\.github\.io\/edo-ramble-map\/photos\/[^/]+\.webp$/.test(src))return src.replace('/photos/','/photos/m/');
  if(/googleusercontent\.com\/.*=s0$/.test(src))return src.replace(/=s0$/,touchScreen?'=s1800':'=s2600');
  if(/^https:\/\/assets\.st-note\.com\/[^?]+$/.test(src))return src+(touchScreen?'?width=1800':'?width=2600');
  return src;
