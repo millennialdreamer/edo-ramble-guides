@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://millennialdreamer.github.io/edo-ramble-guides/sitemap.xml

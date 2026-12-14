@@ -1117,6 +1117,11 @@ html:not(:lang(zh)) .guide-scene[data-density="tight"] .guide-editorial-notes {
 #catalog-results {list-style:none;padding:0;margin:.8rem 0 1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.25rem}
 #catalog-results li {border-top:1px solid #aca398;padding:.8rem 0;overflow-wrap:anywhere}
 #catalog-results li>a:first-child {display:block;font-size:1.14rem;line-height:1.35}
+#catalog-results .catalog-thumb {display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:.5rem;background:#e7e2d8;border-radius:.15rem}
+.credit.report {display:block;margin-top:.4rem;opacity:.75}
+.catalog-filters {grid-template-columns:minmax(11rem,2fr) repeat(5,minmax(6.5rem,1fr))!important}
+@media(max-width:800px){.catalog-filters {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:460px){#catalog-results .catalog-thumb{aspect-ratio:16/9}}
 #catalog-results li small {display:block;margin-top:.32rem;font:.86rem/1.5 system-ui}
 #catalog-results .catalog-source {display:inline-block;margin-top:.3rem;font:.86rem/1.5 system-ui}
 .catalog #catalog-more {width:auto;font:500 .94rem/1.45 system-ui;cursor:pointer}

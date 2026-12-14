@@ -80,6 +80,7 @@ const catalogCopy={
  '画家故居与画室':['画家の旧居・アトリエ','Artists’ homes and studios'],'工坊与体验':['工房・体験','Workshops and craft experiences'],
  '借展已结束':['貸出展示終了','Loan exhibition ended'],'谷歌地图路线 ↗':['Google マップで経路 ↗','Directions in Google Maps ↗'],
  '自然':['自然','Nature'],'商业':['商業','Shopping'],'查看官方资料 ↗':['公式情報 ↗','Official record ↗'],
+ '排序':['並び順','Sort'],'默认':['おすすめ順','Default'],'离我最近':['現在地から近い順','Nearest to me'],'需要允许定位才能按距离排序':['距離順には位置情報の許可が必要です','Allow location access to sort by distance'],
  '馆内名画':['所蔵・展示作品','Paintings at this venue'],'相关作品':['関連作品','Related works'],'显示更多':['さらに表示','Show more'],'没有符合条件的结果':['条件に合う項目がありません','No matching results'],
 };
 const placeKinds={艺术:'艺术',历史:'历史',人文:'人文',自然:'自然',商业:'商业'};
@@ -87,7 +88,9 @@ const artKinds={museum:'美术馆与博物馆',gallery:'画廊与展览空间',s
 const workKinds={western:'西洋绘画',japanese:'日本绘画',print:'浮世绘与版画',screen:'屏风与障壁画'};
 const rankNames={A:'A · 必看',B:'B · 值得专程',C:'C · 顺路可看'};
 const workStatuses={on_view:'现正展出',announced:'已公布展期',regular:'通常展出，查看开放日',collection:'馆藏，展出另查',related:'作品相关地',ended:'借展已结束'};
-const catalogFilters={mode:$('filter-mode'),query:$('filter-query'),tier:$('filter-tier'),kind:$('filter-kind'),status:$('filter-status')};
+const catalogFilters={mode:$('filter-mode'),query:$('filter-query'),tier:$('filter-tier'),kind:$('filter-kind'),status:$('filter-status'),sort:$('filter-sort')};
+let here=null;
+const distKm=(a,b)=>6371*Math.hypot((a[0]-b[0])*Math.PI/180,(a[1]-b[1])*Math.PI/180*Math.cos(a[0]*Math.PI/180));
 const catalogs=new Map();
 let catalogData=[],catalogLimit=36,catalogVenue='';
 function translate(value){return language==='zh'?value:(catalogCopy[value]||words[value]||uiWords[value])?.[language==='ja'?0:1]??value}
@@ -116,7 +119,8 @@ function selectOptions(element,values,initial){
 }
 function updateCatalogLabels(){
  text('catalog-title',translate('景点和名画'));
- const labels={query:'搜索景点、画名、画家',mode:'浏览',tier:'等级',kind:'类别',status:'展出状态'};
+ const labels={query:'搜索景点、画名、画家',mode:'浏览',tier:'等级',kind:'类别',status:'展出状态',sort:'排序'};
+ selectOptions(catalogFilters.sort,{'':'默认',near:'离我最近'});
  for(const [key,label] of Object.entries(labels))text('filter-'+key+'-label',translate(label));
  selectOptions(catalogFilters.mode,{places:'景点',art:'艺术地点',works:'名画',crafts:'工艺',experiences:'常设体验'});
  selectOptions(catalogFilters.tier,{'':'全部',...rankNames});
@@ -156,6 +160,7 @@ function renderCatalog(){
   }
  }
  if(showWorks)items.sort((a,b)=>a.grade.localeCompare(b.grade));
+ if(catalogFilters.sort.value==='near'&&here)items.sort((a,b)=>(a.place.ll?distKm(here,a.place.ll):1e9)-(b.place.ll?distKm(here,b.place.ll):1e9));
  const results=$('catalog-results'),fragment=document.createDocumentFragment();
  if(!items.length){const empty=document.createElement('li');empty.textContent=translate('没有符合条件的结果');fragment.append(empty)}
  for(const {place,work,grade,type,display} of items.slice(0,catalogLimit)){
@@ -164,7 +169,9 @@ function renderCatalog(){
   link.textContent=work?.title||(mode==='experiences'?place.experience:place.name);
   meta.textContent=[translate(rankNames[grade]),showArt&&translate(artKinds[type]),work&&translate(workKinds[type]),work?.artist,work?place.name:place.area,work&&translate(workStatuses[display]),
    work?.from&&(display==='announced'||display==='on_view')&&[work.from,work.to].join(' – ')].filter(Boolean).join(' · ');
+  if(!work&&place.thumb){const img=document.createElement('img');img.className='catalog-thumb';img.loading='lazy';img.decoding='async';img.alt='';img.referrerPolicy='no-referrer';img.src=place.thumb;img.onerror=()=>img.remove();link.prepend(img)}
   li.append(link,meta);
+  if(here&&place.ll&&catalogFilters.sort.value==='near'){const d=distKm(here,place.ll);meta.textContent+=' · '+(d<1?Math.round(d*1000)+' m':d.toFixed(1)+' km')}
   if(!work&&place.existence){const tag=document.createElement('span');tag.className='catalog-existence';tag.textContent=place.existence;li.append(tag)}
   if(work){const source=document.createElement('a');source.href=((display==='announced'||display==='on_view')&&work.exhibition)||work.source;
    source.target='_blank';source.rel='noopener noreferrer';source.className='catalog-source';source.textContent=translate('查看官方资料 ↗');li.append(source)}
@@ -193,6 +200,7 @@ async function loadCatalog(url,seq){
 }
 for(const [field,element] of Object.entries(catalogFilters))element.addEventListener(field==='query'?'input':'change',()=>{
  catalogLimit=36;
+ if(field==='sort'&&element.value==='near'&&!here){navigator.geolocation?.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];renderCatalog()},()=>{element.value='';alert(translate('需要允许定位才能按距离排序'))},{timeout:10000,maximumAge:300000});return}
  if(field==='mode'){catalogVenue='';const url=new URL(location.href);url.searchParams.delete('venue');url.searchParams.set('mode',element.value);history.replaceState(null,'',url)}
  renderCatalog();
 });
@@ -546,6 +554,8 @@ function showFilm(place,profile){
   text('film-navigate',translate('公共交通 ↗'));
   linked('film-navigate',place.transit);text('film-walk',translate('步行路线 ↗'));linked('film-walk',place.walk);
   document.title=profile.name+' | '+mapTitleForLanguage();
+  const rep=$('film-report');if(rep){rep.textContent={zh:'资料整理于 2026 年 12 月 · 发现有误？告诉我们 ↗',ja:'情報は2026年12月時点 · 誤りの報告 ↗',en:'Info as of Dec 2026 · Spotted an error? Tell us ↗'}[language];
+   rep.href='https://github.com/millennialdreamer/edo-ramble-guides/issues/new?'+new URLSearchParams({title:'['+{zh:'纠错',ja:'誤り報告',en:'Correction'}[language]+'] '+profile.name+' ('+place.id+')',body:location.href+'\n\n'+{zh:'哪里不对？正确的是什么？（可附出处链接）',ja:'どこが違いますか？正しい情報は？（出典リンクがあれば）',en:'What is wrong, and what is correct? (a source link helps)'}[language]+'\n'})}
   film.hidden=false;
   title.focus({preventScroll:true});
   window.scrollTo(0,0);
