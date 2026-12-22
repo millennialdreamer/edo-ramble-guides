@@ -156,12 +156,13 @@ function renderCatalog(){
    const display=work?displayStatus(work,today):'';
    if(showWorks&&status&&status!==display)continue;
    if(display==='ended'&&!status&&!q)continue;
-   const search=[place.name,place.experience,place.area,...place.searchNames,...(work?.nameVariants||[])].join(' ').normalize('NFKC').toLocaleLowerCase();
+   const search=[place.name,place.experience,place.area,...place.searchNames,...(work?work.nameVariants||[]:q?place.works.flatMap(w=>w.nameVariants||[]):[])].join(' ').normalize('NFKC').toLocaleLowerCase();
    if(q&&!q.split(/\s+/).every(term=>search.includes(term)))continue;
    items.push({place,work,grade,type,display});
   }
  }
  if(showWorks)items.sort((a,b)=>a.grade.localeCompare(b.grade));
+ else if(q){const hit=i=>[i.place.name,...i.place.searchNames].some(n=>n.normalize('NFKC').toLocaleLowerCase().includes(q))?0:1;items.sort((a,b)=>hit(a)-hit(b))}   // 名字对得上的排前面，靠馆藏画家搜到的排后面
  if(catalogFilters.sort.value==='near'&&here)items.sort((a,b)=>(a.place.ll?distKm(here,a.place.ll):1e9)-(b.place.ll?distKm(here,b.place.ll):1e9));
  const results=$('catalog-results'),fragment=document.createDocumentFragment();
  if(!items.length){const empty=document.createElement('li');empty.textContent=translate('没有符合条件的结果');fragment.append(empty)}
