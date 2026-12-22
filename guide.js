@@ -558,7 +558,7 @@ function showFilm(place,profile){
   linked('film-navigate',place.transit);text('film-walk',translate('步行路线 ↗'));linked('film-walk',place.walk);
   document.title=profile.name+' | '+mapTitleForLanguage();
   const rep=$('film-report');if(rep){rep.textContent={zh:'资料整理于 2026 年 12 月 · 发现有误？告诉我们 ↗',ja:'情報は2026年12月時点 · 誤りの報告 ↗',en:'Info as of Dec 2026 · Spotted an error? Tell us ↗'}[language];
-   rep.href='https://github.com/millennialdreamer/edo-ramble-guides/issues/new?'+new URLSearchParams({title:'['+{zh:'纠错',ja:'誤り報告',en:'Correction'}[language]+'] '+profile.name+' ('+place.id+')',body:location.href+'\n\n'+{zh:'哪里不对？正确的是什么？（可附出处链接）',ja:'どこが違いますか？正しい情報は？（出典リンクがあれば）',en:'What is wrong, and what is correct? (a source link helps)'}[language]+'\n'})}
+   rep.href='https://docs.google.com/forms/d/e/1FAIpQLSdEX0-l6MpcDNqIn3BSJfwqVr3em8CmACmMmvV9XyDleYH7Gw/viewform?'+new URLSearchParams({usp:'pp_url',hl:{zh:'zh-CN',ja:'ja',en:'en'}[language],'entry.1764718534':profile.name+' ('+place.id+')'})}
   film.hidden=false;
   title.focus({preventScroll:true});
   window.scrollTo(0,0);
