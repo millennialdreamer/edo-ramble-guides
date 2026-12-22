@@ -55,8 +55,8 @@ const uiWords={
   '资料':['資料','Source'],
   '资料出处':['出典','Source'],
   '语言':['言語','Language'],
-  '打开 Google 地图 ↗':['Google マップで開く ↗','Open Google Maps ↗'],
-  '分级地图（按缩放显示）↗':['ズーム連動マップ ↗','Zoom-tiered map ↗'],
+  'Google 地图版 ↗':['Google マップ版 ↗','Google Maps version ↗'],
+  '打开地图 ↗':['地図を開く ↗','Open the map ↗'],
 };
 
 
@@ -109,9 +109,11 @@ function updateChrome(){
  for(const [node,whole,value] of labels)node.data=whole.replace(value,translate(value));
  for(const [el,value] of aria)el.setAttribute('aria-label',translate(value));
  $('home-title').textContent={zh:'东京 23 区',ja:'東京23区',en:'Tokyo’s 23 wards'}[language];
- $('home-map').textContent=translate('打开 Google 地图 ↗');
- $('home-tier').textContent=translate('分级地图（按缩放显示）↗');
+ $('home-map').textContent=translate('Google 地图版 ↗');
+ $('home-tier').textContent=translate('打开地图 ↗');
+ $('home-tier').href='https://millennialdreamer.github.io/edo-ramble-map/?lang='+language;
 }
+$('film-back').addEventListener('click',()=>{$('film-back').href='https://millennialdreamer.github.io/edo-ramble-map/?lang='+language+(currentId?'#place='+encodeURIComponent(currentId):'')},true);
 function selectOptions(element,values,initial){
  const selected=initial??element.value;
  element.replaceChildren(...Object.entries(values).map(([value,label])=>new Option(translate(label),value)));
